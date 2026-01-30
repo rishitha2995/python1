@@ -1,0 +1,23 @@
+if disciplinary_action:
+    result = "Not Eligible"
+else:
+    if years_experience >= 5:
+        if performance_rating >= 4:
+            if projects_completed >= 3:
+                result = "Promoted"
+            elif manager_recommendation:
+                result = "Promoted"
+            else:
+                result = "Pending"
+        else:
+            result = "Performance Improvement Needed"
+    else:
+        if performance_rating == 5 and projects_completed >= 5:
+            if manager_recommendation:
+                result = "Fast Track Promotion"
+            else:
+                result = "Pending"
+        else:
+            result = "Not Eligible"
+
+print(result)
