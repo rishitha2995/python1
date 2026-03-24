@@ -2,19 +2,16 @@ import json
 import os
 
 FILE_NAME = "students.json"
-
 # Load data
 def load_data():
     if not os.path.exists(FILE_NAME):
         return []
     with open(FILE_NAME, "r") as f:
         return json.load(f)
-
 # Save data
 def save_data(data):
     with open(FILE_NAME, "w") as f:
         json.dump(data, f, indent=4)
-
 # Add student
 def add_student(data):
     try:
@@ -22,40 +19,34 @@ def add_student(data):
         name = input("Enter Name: ")
         age = int(input("Enter Age: "))
         marks = float(input("Enter Marks: "))
-
         student = {
             "roll": roll,
             "name": name,
             "age": age,
             "marks": marks
         }
-
         data.append(student)
         save_data(data)
-        print("✅ Student added successfully!")
+        print(" Student added successfully!")
 
     except ValueError:
-        print("❌ Invalid input!")
-
+        print(" Invalid input!")
 # View students
 def view_students(data):
     if not data:
         print("No records found.")
         return
-
     print("\n--- Student List ---")
     for s in data:
         print(f"Roll: {s['roll']}, Name: {s['name']}, Age: {s['age']}, Marks: {s['marks']}")
-
 # Search student
 def search_student(data):
     roll = input("Enter Roll Number to search: ")
     for s in data:
         if s["roll"] == roll:
-            print("✅ Found:", s)
+            print("Found:", s)
             return
-    print("❌ Student not found")
-
+    print(" Student not found")
 # Update student
 def update_student(data):
     roll = input("Enter Roll Number to update: ")
@@ -66,9 +57,9 @@ def update_student(data):
             s["age"] = int(input("Age: "))
             s["marks"] = float(input("Marks: "))
             save_data(data)
-            print("✅ Updated successfully!")
+            print(" Updated successfully!")
             return
-    print("❌ Student not found")
+    print(" Student not found")
 
 # Delete student
 def delete_student(data):
@@ -77,9 +68,9 @@ def delete_student(data):
         if s["roll"] == roll:
             data.remove(s)
             save_data(data)
-            print("✅ Deleted successfully!")
+            print(" Deleted successfully!")
             return
-    print("❌ Student not found")
+    print(" Student not found")
 
 # Sort students
 def sort_students(data):
